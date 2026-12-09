@@ -1,13 +1,10 @@
-# repo-template
+# renovate-config
 
-The smallest repository that passes Datum's required CI check from its first commit.
+Renovate's organisation-wide settings for datum-cloud. Mend Renovate reads `org-inherited-config.json` here and applies it to every datum-cloud repository, underneath that repository's own config.
 
-Create a repository from this template when it has to pass `ci / Build and test` but needs no service skeleton. For a new Go service, use [service-template](https://github.com/datum-cloud/service-template) instead.
+- Every repository gets the shared update policy in `datum-cloud/.github`, with or without a `renovate.json` of its own.
+- Onboarding pull requests are off.
+- `datum-cloud/infra` keeps its own policy: every update waits for dashboard approval and merges by hand.
+- A repository opts out with a `renovate.json` that sets `"enabled": false`.
 
-It holds three files:
-
-- `.github/workflows/ci.yaml` calls the shared `ci-basic` workflow. That workflow finds Go, Node and Python projects and a Dockerfile, and builds and tests what it finds. Until the repository has any of those, the `run` step is all that runs. Delete the `run` line once there is real code to check.
-- `renovate.json` keeps the `ci-basic` pin and later dependencies current.
-- This README. Replace it.
-
-Add a `CODEOWNERS` file naming the team that reviews the new repository.
+milo-os and datum-labs have the same setup in their own `renovate-config` repositories.
