@@ -8,7 +8,7 @@
   "requireConfig": "optional",
   "packageRules": [
     {
-      "description": "infra keeps its own update policy. Every update waits for approval on the dependency dashboard, merges by hand, opens without a hold, stays out of the shared groups and keeps minor and patch updates together, unless infra's own rules say otherwise.",
+      "description": "infra keeps its own update policy. Every update waits for approval on the dependency dashboard, merges by hand, opens without a hold, stays out of the shared groups and keeps minor and patch updates together.",
       "matchRepositories": ["datum-cloud/infra"],
       "dependencyDashboardApproval": true,
       "automerge": false,
