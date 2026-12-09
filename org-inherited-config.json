@@ -5,5 +5,17 @@
     "github>datum-cloud/.github:renovate-config"
   ],
   "onboarding": false,
-  "requireConfig": "optional"
+  "requireConfig": "optional",
+  "packageRules": [
+    {
+      "description": "infra keeps its own update policy. Every update waits for approval on the dependency dashboard, merges by hand, opens without a hold, stays out of the shared groups and keeps minor and patch updates together, unless infra's own rules say otherwise.",
+      "matchRepositories": ["datum-cloud/infra"],
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "minimumReleaseAge": null,
+      "groupName": null,
+      "groupSlug": null,
+      "separateMinorPatch": false
+    }
+  ]
 }
